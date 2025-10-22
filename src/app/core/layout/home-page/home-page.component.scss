@@ -1,0 +1,169 @@
+.page {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 4vh 5vw;
+    display: flex;
+    flex-direction: column;
+    gap: 5vh;
+}
+
+@mixin area($name) {
+    grid-area: $name;
+}
+
+
+.grid {
+    display: grid;
+    gap: 3vh;
+    grid-template-columns: 0.5fr 1fr auto 1fr;
+    grid-template-areas:
+        "amount from swap to"
+        "Result Result actions actions"
+    ;
+}
+
+.select-row {
+    display: contents;
+}
+
+#amount {
+    @include area(amount);
+}
+
+#from {
+    @include area(from);
+}
+
+#to {
+    @include area(to);
+}
+
+#swap {
+    @include area(swap);
+    justify-self: center;
+
+}
+.Result{
+        @include area(Result);
+
+}
+.actions {
+    grid-area: actions;
+    flex-direction: row;
+    justify-content: end;
+    display: flex;
+
+
+    .primary {
+        background: black;
+        color: white;
+    }
+
+    .secondary {
+        background: #ececec;
+    }
+   .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9em 1.2em;
+  font-size: 1rem;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+  margin-inline-end: 0.5em;
+  transition: background 0.15s ease, transform 0.06s;
+
+  &:not([disabled]):hover {
+    transform: translateY(-1px);
+  }
+
+  &[disabled] {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-text {
+    display: inline-block;
+    line-height: 1;
+  }
+
+  &.primary {
+    background: black;
+    color: white;
+  }
+
+  &.secondary {
+    background: #ececec;
+    color: black;
+  }
+
+  &.loading {
+    .btn-text {
+      color: transparent;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: 1.1em;
+      height: 1.1em;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-right-color: rgba(255, 255, 255, 0.25);
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      transform-origin: center;
+    }
+
+    &.secondary::after {
+      border-top-color: black;
+      border-right-color: rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+}
+
+
+
+@media (max-width: 600px) {
+
+    .grid {
+
+        grid-template-columns: 1fr;
+        gap: 2vh;
+        grid-template-areas:
+            "amount"
+            "from"
+            "swap"
+            "to"
+            "Result"
+            "actions";
+    }
+
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 2vh;
+    }
+
+
+}

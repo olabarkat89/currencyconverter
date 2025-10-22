@@ -1,0 +1,29 @@
+<div class="page">
+    <div class="grid" [formGroup]="exchangeForm">
+        <input id="amount" type="number" formControlName="amount" placeholder="Enter amount" />
+
+        <select id="from" formControlName="base">
+            <option *ngFor="let c of currencies" [value]="c">{{ c }}</option>
+        </select>
+
+        <div id="swap" (click)="swapCurrencies()">↔</div>
+
+        <select id="to" formControlName="target">
+            <option *ngFor="let c of currencies" [value]="c">{{ c }}</option>
+        </select>
+        @if(Result()?.base_code)
+
+        {
+        <h5 class="Result">Result:- {{Result().base_code}} = {{Result().result}} {{Result().target_code}}</h5>
+        } <div class="actions">
+            <button class="btn primary sync-btn" (click)="Sync()" [disabled]="isLoading()" [class.loading]="isLoading()"
+                aria-live="polite" [attr.aria-busy]="isLoading()">
+                <span class="btn-text">Sync</span>
+            </button>
+
+            <button class="btn secondary" (click)="Details()">Details</button>
+            <button class="btn secondary" (click)="Convert()">Convert</button>
+
+        </div>
+    </div>
+</div>

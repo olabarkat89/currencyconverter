@@ -1,0 +1,11 @@
+<div class="details">
+
+<h4>{{this.baseCurrency}} History From {{this.lastmonth()}} to {{this.today()}}</h4>
+<apx-chart 
+  [series]="chartOptions?.series"
+  [chart]="chartOptions?.chart"
+  [title]="chartOptions?.title"
+  [xaxis]="chartOptions?.xaxis">
+</apx-chart>
+    
+</div>

@@ -1,0 +1,11 @@
+input, select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--card);
+  border: 0;
+  padding: 1.4vh 3vw;
+  font-size: 1em;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+}
